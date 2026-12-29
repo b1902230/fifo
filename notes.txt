@@ -1,0 +1,7 @@
+Used for faciltating communication between subsystems.
+
+A subsystem that wants to send a message to another will push a word to the FIFO buffer. The other will issue a command to read the word at the front of the buffer.
+
+Signals:
+- Write Signal
+- Read Signal
