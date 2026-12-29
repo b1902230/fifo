@@ -1,0 +1,174 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "14.0 (devel)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "C:\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\iverilog\lib\ivl\va_math.vpi";
+S_000001CD89CFD290 .scope module, "fifo_buffer_tb" "fifo_buffer_tb" 2 1;
+ .timescale 0 0;
+v000001CD89D8A0D0_0 .var "clk", 0 0;
+v000001CD89D8ADF0_0 .net "empty", 0 0, v000001CD89D8AF30_0;  1 drivers
+v000001CD89D8AAD0_0 .net "full", 0 0, v000001CD89D8AD50_0;  1 drivers
+v000001CD89D8A030_0 .var "read", 0 0;
+v000001CD89D8A210_0 .var "rst", 0 0;
+v000001CD89D8A530_0 .net "word_r", 7 0, L_000001CD89D3E540;  1 drivers
+v000001CD89D8ACB0_0 .var "write", 0 0;
+S_000001CD89CFD420 .scope module, "dut" "fifo_buffer" 2 13, 3 1 0, S_000001CD89CFD290;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "clk";
+    .port_info 1 /INPUT 1 "rst";
+    .port_info 2 /INPUT 1 "write";
+    .port_info 3 /INPUT 1 "read";
+    .port_info 4 /OUTPUT 1 "empty";
+    .port_info 5 /OUTPUT 1 "full";
+    .port_info 6 /OUTPUT 8 "word_r";
+P_000001CD89CFD5B0 .param/l "BUFFER_SIZE" 0 3 3, +C4<00000000000000000000000000001000>;
+P_000001CD89CFD5E8 .param/l "WORD_SIZE" 0 3 4, +C4<00000000000000000000000000001000>;
+L_000001CD89D3E540 .functor BUFZ 8, L_000001CD89D8A710, C4<00000000>, C4<00000000>, C4<00000000>;
+v000001CD89D3C750_0 .net *"_ivl_0", 7 0, L_000001CD89D8A710;  1 drivers
+v000001CD89D35EB0_0 .var "back_ptr", 7 0;
+v000001CD89D35F50 .array "buffer", 0 7, 7 0;
+v000001CD89D35FF0_0 .net "clk", 0 0, v000001CD89D8A0D0_0;  1 drivers
+v000001CD89D8AF30_0 .var "empty", 0 0;
+v000001CD89D8A5D0_0 .var "front_ptr", 7 0;
+v000001CD89D8AD50_0 .var "full", 0 0;
+v000001CD89D8A170_0 .var/i "i", 31 0;
+v000001CD89D8AE90_0 .net "read", 0 0, v000001CD89D8A030_0;  1 drivers
+v000001CD89D8AC10_0 .net "rst", 0 0, v000001CD89D8A210_0;  1 drivers
+v000001CD89D8A2B0_0 .net "word_r", 7 0, L_000001CD89D3E540;  alias, 1 drivers
+v000001CD89D8A670_0 .net "write", 0 0, v000001CD89D8ACB0_0;  1 drivers
+E_000001CD89D25E30 .event posedge, v000001CD89D8AC10_0, v000001CD89D35FF0_0;
+L_000001CD89D8A710 .array/port v000001CD89D35F50, v000001CD89D8A5D0_0;
+S_000001CD89D36090 .scope task, "modes_test" "modes_test" 2 45, 2 45 0, S_000001CD89CFD290;
+ .timescale 0 0;
+v000001CD89D8A490_0 .var "r", 0 0;
+v000001CD89D8A7B0_0 .var "w", 0 0;
+TD_fifo_buffer_tb.modes_test ;
+    %load/vec4 v000001CD89D8A7B0_0;
+    %store/vec4 v000001CD89D8ACB0_0, 0, 1;
+    %load/vec4 v000001CD89D8A490_0;
+    %store/vec4 v000001CD89D8A030_0, 0, 1;
+    %end;
+S_000001CD89D36220 .scope task, "reset_test" "reset_test" 2 39, 2 39 0, S_000001CD89CFD290;
+ .timescale 0 0;
+v000001CD89D8A3F0_0 .var "r", 0 0;
+TD_fifo_buffer_tb.reset_test ;
+    %load/vec4 v000001CD89D8A3F0_0;
+    %store/vec4 v000001CD89D8A210_0, 0, 1;
+    %end;
+    .scope S_000001CD89CFD420;
+T_2 ;
+    %wait E_000001CD89D25E30;
+    %load/vec4 v000001CD89D8AC10_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_2.0, 8;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v000001CD89D8A170_0, 0, 32;
+T_2.2 ; Top of for-loop
+    %load/vec4 v000001CD89D8A170_0;
+    %cmpi/s 8, 0, 32;
+	  %jmp/0xz T_2.3, 5;
+    %pushi/vec4 0, 0, 8;
+    %ix/getv/s 3, v000001CD89D8A170_0;
+    %ix/load 4, 0, 0; Constant delay
+    %assign/vec4/a/d v000001CD89D35F50, 0, 4;
+T_2.4 ; for-loop step statement
+    ; show_stmt_assign_vector: Get l-value for compressed += operand
+    %load/vec4 v000001CD89D8A170_0;
+    %pushi/vec4 1, 0, 32;
+    %add;
+    %store/vec4 v000001CD89D8A170_0, 0, 32;
+    %jmp T_2.2;
+T_2.3 ; for-loop exit label
+    %pushi/vec4 0, 0, 8;
+    %assign/vec4 v000001CD89D8A5D0_0, 0;
+    %pushi/vec4 0, 0, 8;
+    %assign/vec4 v000001CD89D35EB0_0, 0;
+    %jmp T_2.1;
+T_2.0 ;
+    %load/vec4 v000001CD89D8A670_0;
+    %load/vec4 v000001CD89D8AE90_0;
+    %and;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_2.5, 8;
+    %jmp T_2.6;
+T_2.5 ;
+    %load/vec4 v000001CD89D8AE90_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_2.7, 8;
+    %load/vec4 v000001CD89D8A5D0_0;
+    %load/vec4 v000001CD89D35EB0_0;
+    %cmp/e;
+    %jmp/0xz  T_2.9, 4;
+    %pushi/vec4 1, 0, 1;
+    %assign/vec4 v000001CD89D8AF30_0, 0;
+    %pushi/vec4 0, 0, 1;
+    %assign/vec4 v000001CD89D8AD50_0, 0;
+    %jmp T_2.10;
+T_2.9 ;
+    %load/vec4 v000001CD89D8A5D0_0;
+    %addi 1, 0, 8;
+    %assign/vec4 v000001CD89D8A5D0_0, 0;
+T_2.10 ;
+    %jmp T_2.8;
+T_2.7 ;
+    %load/vec4 v000001CD89D8A670_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_2.11, 8;
+T_2.11 ;
+T_2.8 ;
+T_2.6 ;
+T_2.1 ;
+    %jmp T_2;
+    .thread T_2;
+    .scope S_000001CD89CFD290;
+T_3 ;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001CD89D8A0D0_0, 0, 1;
+    %end;
+    .thread T_3;
+    .scope S_000001CD89CFD290;
+T_4 ;
+    %delay 1, 0;
+    %load/vec4 v000001CD89D8A0D0_0;
+    %nor/r;
+    %store/vec4 v000001CD89D8A0D0_0, 0, 1;
+    %jmp T_4;
+    .thread T_4;
+    .scope S_000001CD89CFD290;
+T_5 ;
+    %vpi_call 2 32 "$dumpfile", "fifo.vcd" {0 0 0};
+    %vpi_call 2 33 "$dumpvars", 32'sb00000000000000000000000000000000, S_000001CD89CFD290 {0 0 0};
+    %delay 20, 0;
+    %vpi_call 2 36 "$finish" {0 0 0};
+    %end;
+    .thread T_5;
+    .scope S_000001CD89CFD290;
+T_6 ;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001CD89D8A3F0_0, 0, 1;
+    %fork TD_fifo_buffer_tb.reset_test, S_000001CD89D36220;
+    %join;
+    %delay 1, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001CD89D8A3F0_0, 0, 1;
+    %fork TD_fifo_buffer_tb.reset_test, S_000001CD89D36220;
+    %join;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001CD89D8A7B0_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001CD89D8A490_0, 0, 1;
+    %fork TD_fifo_buffer_tb.modes_test, S_000001CD89D36090;
+    %join;
+    %delay 1, 0;
+    %end;
+    .thread T_6;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "fifo_tb.v";
+    "fifo.v";

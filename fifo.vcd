@@ -1,0 +1,110 @@
+$date
+	Tue Dec 29 22:38:17 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module fifo_buffer_tb $end
+$var wire 8 ! word_r [7:0] $end
+$var wire 1 " full $end
+$var wire 1 # empty $end
+$var reg 1 $ clk $end
+$var reg 1 % read $end
+$var reg 1 & rst $end
+$var reg 1 ' write $end
+$scope module dut $end
+$var wire 1 $ clk $end
+$var wire 1 % read $end
+$var wire 1 & rst $end
+$var wire 8 ( word_r [7:0] $end
+$var wire 1 ' write $end
+$var parameter 32 ) BUFFER_SIZE $end
+$var parameter 32 * WORD_SIZE $end
+$var reg 8 + back_ptr [7:0] $end
+$var reg 1 # empty $end
+$var reg 8 , front_ptr [7:0] $end
+$var reg 1 " full $end
+$var integer 32 - i [31:0] $end
+$upscope $end
+$scope task modes_test $end
+$var reg 1 . r $end
+$var reg 1 / w $end
+$upscope $end
+$scope task reset_test $end
+$var reg 1 0 r $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b1000 *
+b1000 )
+$end
+#0
+$dumpvars
+10
+x/
+x.
+b1000 -
+b0 ,
+b0 +
+b0 (
+x'
+1&
+x%
+0$
+x#
+x"
+b0 !
+$end
+#1
+0"
+1#
+1%
+0'
+1.
+0/
+0&
+00
+1$
+#2
+0$
+#3
+1$
+#4
+0$
+#5
+1$
+#6
+0$
+#7
+1$
+#8
+0$
+#9
+1$
+#10
+0$
+#11
+1$
+#12
+0$
+#13
+1$
+#14
+0$
+#15
+1$
+#16
+0$
+#17
+1$
+#18
+0$
+#19
+1$
+#20
+0$
