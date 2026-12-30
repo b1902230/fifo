@@ -6,13 +6,13 @@ module fifo_buffer
 (
     input clk,
     input rst,
-    input write,
-    input read,
+    input op, // 0 for write, 1 for read
 
     output reg empty,
     output reg full,
 
-    output [WORD_SIZE-1:0] word_r
+    output [WORD_SIZE-1:0] word_r,
+    input [WORD_SIZE-1:0] word_w;
 );
 
     reg [WORD_SIZE-1:0] buffer [BUFFER_SIZE-1:0];
@@ -32,18 +32,34 @@ module fifo_buffer
             back_ptr <= 0;
         end
         else begin
-            if (write & read) begin
-            end
-            else if (read) begin
+            if (op) begin
                 if (front_ptr == back_ptr) begin
                     empty <= 1;
                     full <= 0;
                 end
                 else begin
                     front_ptr <= front_ptr + 1;
+                    empty <= 0;
+                    full <= 0;
                 end
             end
-            else if (write) begin
+            else begin
+                if (front_ptr == back_ptr == (BUFFER_SIZE - 1)) begin
+                    front_ptr = 0;
+                    back_ptr = 0;
+                    buffer[front_ptr] = word_w;
+                    back_ptr = back_ptr + 1;
+                end
+                else if (back_ptr == (BUFFER_SIZE - 1)) begin
+                    empty <= 0;
+                    full <= 1;
+                end
+                else begin
+                    buffer[back_ptr] = word_w;
+                    back_ptr = back_ptr + 1;
+                    empty <= 0;
+                    full <= 0;
+                end
             end
         end
     end
