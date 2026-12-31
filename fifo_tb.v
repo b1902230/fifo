@@ -2,24 +2,26 @@ module fifo_buffer_tb;
 
     reg clk;
     reg rst;
-    reg write;
-    reg read;
+    reg op;
+    reg ena;
 
     wire empty;
     wire full;
 
     wire [7:0] word_r;
+    reg [7:0] word_w;
 
     fifo_buffer dut(
         .clk(clk),
         .rst(rst),
-        .write(write),
-        .read(read),
+        .op(op),
+        .ena(ena),
 
         .empty(empty),
         .full(full),
 
-        .word_r(word_r)
+        .word_r(word_r),
+        .word_w(word_w)
     );
 
     initial begin
@@ -36,25 +38,5 @@ module fifo_buffer_tb;
         $finish;
     end
 
-    task reset_test(input r);
-        begin
-            rst = r;
-        end
-    endtask
-
-    task modes_test(input w, input r);
-        begin
-            write = w;
-            read = r;
-        end
-    endtask
-
-    initial begin
-        reset_test(1);
-        #1
-        reset_test(0);
-        modes_test(0,1);
-        #1;
-    end
 
 endmodule
